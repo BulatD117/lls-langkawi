@@ -931,182 +931,13 @@ function showBooking() {
     </button>
 </div>
 
-    <div class="bg-white p-4 rounded-xl border mb-6 shadow-sm">
-        <label class="block font-bold text-gray-700 mb-3">Select Category</label>
-        <div class="flex flex-wrap gap-2">
-            <button onclick="showCategory('all')" class="bg-green-600 text-white px-4 py-2 rounded-full text-xs font-bold">ALL</button>
-            <button onclick="showCategory('transport')" class="bg-gray-100 px-4 py-2 rounded-full text-xs font-bold">Transport</button>
-            <button onclick="showCategory('tours')" class="bg-gray-100 px-4 py-2 rounded-full text-xs font-bold">Tours</button>
-            <button onclick="showCategory('mangrove')" class="bg-gray-100 px-4 py-2 rounded-full text-xs font-bold">Mangrove</button>
-        </div>
-    </div>
-
-    <h3 class="font-bold text-gray-800 mb-4">Select Service</h3>
-    <div id="service-list" class="space-y-4">
-        
-        <div class="category-transport bg-white p-4 rounded-xl border flex items-center justify-between">
-            <div class="flex items-center gap-4">
-                <img src="images/city-.jpeg" class="w-12 h-12 rounded-lg object-cover">
-                <div><div class="font-bold">Sedan Car</div><div class="text-xs text-gray-500">RM 160</div></div>
-            </div>
-            <button onclick="toggleModal('Sedan Car')" class="bg-blue-600 text-white px-3 py-1 rounded text-xs font-bold">
-    Book Now
-</button>
-        </div>
-
-        <div class="category-transport bg-white p-4 rounded-xl border flex items-center justify-between">
-            <div class="flex items-center gap-4">
-                <img src="images/vios-.jpeg" class="w-12 h-12 rounded-lg object-cover">
-                <div><div class="font-bold">Sedan Car</div><div class="text-xs text-gray-500">RM 250</div></div>
-            </div>
-            <button onclick="toggleModal('Sedan Car - Full Day Tour')" class="bg-blue-600 text-white px-3 py-1 rounded text-xs font-bold">
-    Book Now
-</button>
-        </div>
-
-        <div class="category-transport bg-white p-4 rounded-xl border flex items-center justify-between">
-            <div class="flex items-center gap-4">
-                <img src="images/avanza-.jpeg" class="w-12 h-12 rounded-lg object-cover">
-                <div><div class="font-bold">MPV Car</div><div class="text-xs text-gray-500">RM 200</div></div>
-            </div>
-            <button onclick="toggleModal('MPV Car')" class="bg-blue-600 text-white px-3 py-1 rounded text-xs font-bold">
-    Book Now
-</button>
-        </div>
-
-        <div class="category-transport bg-white p-4 rounded-xl border flex items-center justify-between">
-            <div class="flex items-center gap-4">
-                <img src="images/sarena-.jpeg" class="w-12 h-12 rounded-lg object-cover">
-                <div><div class="font-bold">MPV Car</div><div class="text-xs text-gray-500">RM 350</div></div>
-            </div>
-            <button onclick="toggleModal('MPV Car - Full Day Tour')" class="bg-blue-600 text-white px-3 py-1 rounded text-xs font-bold">
-    Book Now
-</button>
-        </div>
-
-        <div class="category-transport bg-white p-4 rounded-xl border flex items-center justify-between">
-            <div class="flex items-center gap-4">
-                <img src="images/urvan-.jpeg" class="w-12 h-12 rounded-lg object-cover">
-                <div><div class="font-bold">Van (14 Seater)</div><div class="text-xs text-gray-500">RM 500</div></div>
-            </div>
-            <button onclick="toggleModal('Van (14 Seater)')" class="bg-blue-600 text-white px-3 py-1 rounded text-xs font-bold">
-    Book Now
-</button>
-        </div>
-
-        <div class="category-transport bg-white p-4 rounded-xl border flex items-center justify-between">
-            <div class="flex items-center gap-4">
-                <img src="images/starex-.jpeg" class="w-12 h-12 rounded-lg object-cover">
-                <div><div class="font-bold">Exclusive Van</div><div class="text-xs text-gray-500">RM 560</div></div>
-            </div>
-            <button onclick="toggleModal('Exclusive Van')" class="bg-blue-600 text-white px-3 py-1 rounded text-xs font-bold">
-    book Now
-</button>
-        </div>
-
-        <div class="category-transport bg-white p-4 rounded-xl border flex items-center justify-between">
-            <div class="flex items-center gap-4">
-                <img src="images/alphard-.jpeg" class="w-12 h-12 rounded-lg object-cover">
-                <div><div class="font-bold">Luxury MPV</div><div class="text-xs text-gray-500">RM 680</div></div>
-            </div>
-            <button onclick="toggleModal('Luxury MPV')" class="bg-blue-600 text-white px-3 py-1 rounded text-xs font-bold">
-    Book now
-</button>
-        </div>
-
-        <div class="category-tours bg-white p-4 rounded-xl border flex items-center justify-between">
-            <div class="flex items-center gap-4">
-                <img src="images/hopping-a.jpeg" class="w-12 h-12 rounded-lg object-cover">
-                <div><div class="font-bold">Island Hopping</div><div class="text-xs text-gray-500">RM 550</div></div>
-            </div>
-            <button onclick="toggleModal('Island Hopping - 3 Hours')" class="bg-blue-600 text-white px-3 py-1 rounded text-xs font-bold">
-    Book Now
-</button>
-        </div>
-
-        <div class="category-tours bg-white p-4 rounded-xl border flex items-center justify-between">
-            <div class="flex items-center gap-4">
-                <img src="images/hopping-b.jpeg" class="w-12 h-12 rounded-lg object-cover">
-                <div><div class="font-bold">Island Hopping</div><div class="text-xs text-gray-500">RM 750</div></div>
-            </div>
-            <button onclick="toggleModal('Island Hopping - 4 Hours')" class="bg-blue-600 text-white px-3 py-1 rounded text-xs font-bold">
-    Book Now
-</button>
-        </div>
-
-        <div class="category-mangrove bg-white p-4 rounded-xl border flex items-center justify-between">
-            <div class="flex items-center gap-4">
-                <img src="images/package-a.jpeg" class="w-12 h-12 rounded-lg object-cover">
-                <div><div class="font-bold">Mangrove Tour</div><div class="text-xs text-gray-500">RM 350</div></div>
-            </div>
-            <button onclick="toggleModal('Mangrove Tour - 1 Hours')" class="bg-blue-600 text-white px-3 py-1 rounded text-xs font-bold">
-    Book Now
-</button>
-        </div>
-
-        <div class="category-mangrove bg-white p-4 rounded-xl border flex items-center justify-between">
-            <div class="flex items-center gap-4">
-                <img src="images/hopping-b.jpeg" class="w-12 h-12 rounded-lg object-cover">
-                <div><div class="font-bold">Mangrove Tour</div><div class="text-xs text-gray-500">RM 550</div></div>
-            </div>
-            <button onclick="toggleModal('Mangrove Tour - 2 Hours')" class="bg-blue-600 text-white px-3 py-1 rounded text-xs font-bold">
-    Book Now
-</button>
-        </div>
-
-        <div class="category-mangrove bg-white p-4 rounded-xl border flex items-center justify-between">
-            <div class="flex items-center gap-4">
-                <img src="images/package-c.jpeg" class="w-12 h-12 rounded-lg object-cover">
-                <div><div class="font-bold">Mangrove Tour</div><div class="text-xs text-gray-500">RM 750</div></div>
-            </div>
-            <button onclick="toggleModal('Mangrove Tour - 3 Hours')" class="bg-blue-600 text-white px-3 py-1 rounded text-xs font-bold">
-    Book Now
-</button>
-        </div>
-
-        <div class="category-mangrove bg-white p-4 rounded-xl border flex items-center justify-between">
-            <div class="flex items-center gap-4">
-                <img src="images/package-d.jpeg" class="w-12 h-12 rounded-lg object-cover">
-                <div><div class="font-bold">Mangrove Tour</div><div class="text-xs text-gray-500">RM 770</div></div>
-            </div>
-            <button onclick="toggleModal('Mangrove Tour - 4 Hours')" class="bg-blue-600 text-white px-3 py-1 rounded text-xs font-bold">
-    Book now
-</button>
-        </div>
-
-        <!-- ATV Adventure -->
-    <div class="category-tours bg-white p-4 rounded-xl border flex items-center justify-between">
-        <div class="flex items-center gap-4">
-            <img src="images/atv-adventure.jpeg" class="w-12 h-12 rounded-lg object-cover">
-            <div><div class="font-bold">ATV Adventure</div><div class="text-xs text-gray-500">RM 350</div></div>
-        </div>
-        <button onclick="toggleModal('ATV Adventure')" class="bg-blue-600 text-white px-3 py-1 rounded text-xs font-bold">
-    Book Now
-</button>
-    </div>
-
-    <!-- Sunset Dinner Cruise -->
-    <div class="category-tours bg-white p-4 rounded-xl border flex items-center justify-between">
-        <div class="flex items-center gap-4">
-            <img src="images/sunset-1.jpeg" class="w-12 h-12 rounded-lg object-cover">
-            <div><div class="font-bold">Sunset Dinner Cruise</div><div class="text-xs text-gray-500">RM 230</div></div>
-        </div>
-        <button onclick="toggleModal('Sunset Dinner Cruise - Alcohol')" class="bg-blue-600 text-white px-3 py-1 rounded text-xs font-bold">
-    Book Now
-</button>
-    </div>
-
-    <div class="category-tours bg-white p-4 rounded-xl border flex items-center justify-between">
-        <div class="flex items-center gap-4">
-            <img src="images/sunset-2.jpeg" class="w-12 h-12 rounded-lg object-cover">
-            <div><div class="font-bold">Sunset Dinner Cruise</div><div class="text-xs text-gray-500">RM 200</div></div>
-        </div>
-        <button onclick="toggleModal('Sunset Dinner Cruise - Non-Alcohol')" class="bg-blue-600 text-white px-3 py-1 rounded text-xs font-bold">
-    Book Now
-</button>
-    </div>
-
-</div>
+   <section id="lls-pkg-section">
+  <div class="lls-head">
+    <h2>Pakej Pilihan Langkawi</h2>
+    <p>Tekan anak panah (&rarr;) untuk lihat detail, kira total &amp; pilih kaedah bayaran.</p>
+  </div>
+  <div id="llsPackagesGrid"></div>
+</section>
 
     </div>
 </section>
@@ -1398,6 +1229,146 @@ function navigasi(idTarget) {
         }
     }
 }
+</script> 
+    <script>
+<script>
+(function () {
+  const LLS_WHATSAPP = "601116069541";
+
+  const llsPackages = [
+    { id: 1, badge: "Best Seller", name: "Langkawi Jet Ski Mangrove Tour", location: "Kilim Geoforest Park", duration: "4 Hours", price: 750, unit: "2 Pax", image: "images/jetski mangrove tour.jpeg", desc: "Explore Kilim mangroves on jet skis with a guide.", includes: ["Guide", "Life jacket", "Escort boat"], paymentLink: "https://toyyibpay.com/pkg-1" },
+    { id: 2, badge: "Popular", name: "Island Hopping Dayang Bunting", location: "Teluk Baru Jetty", duration: "4 Hours", price: 750, unit: "boat", image: "images/hopping-a.jpeg", desc: "Island tour around Dayang Bunting Lake & Beras Basah Island.", includes: ["Boat & captain", "Life jacket", "Insurance"], paymentLink: "https://toyyibpay.com/pkg-2" },
+    { id: 3, badge: "Nature", name: "Mangrove Discovery Boat Tour", location: "Kilim Geoforest Park", duration: "3 Hours", price: 750, unit: "boat", image: "images/package-d", desc: "Cruise mangrove rivers, Bat Cave & eagle watching.", includes: ["Private boat", "Guide", "Life jacket"], paymentLink: "https://toyyibpay.com/pkg-3" },
+    { id: 4, badge: "Adventure", name: "Langkawi ATV Adventure", location: "Durian Perangin", duration: "1.5 Hours", price: 350, unit: "2 pax", image: "images/atv-adventure.jpeg", desc: "Off-road ATV ride through Langkawi hills & jungle trails.", includes: ["ATV", "Helmet", "Drinking water"], paymentLink: "https://toyyibpay.com/pkg-4" },
+    { id: 5, badge: "Romantic", name: "Sunset Dinner Cruise", location: "Yarct Club / Telaga Harbour", duration: "4 Hours", price: 230, unit: "pax", image: "images/romantik.jpeg", desc: "Sunset cruise with BBQ dinner onboard.", includes: ["BBQ buffet", "Drinks", "Insurance"], paymentLink: "https://toyyibpay.com/pkg-5" },
+    { id: 6, badge: "Sky View", name: "SkyCab & SkyBridge Combo", location: "Oriental Village", duration: "2 Hours", price: 110, unit: "pax", image: "images/sky bridge.jpeg", desc: "Cable car ride up Gunung Mat Cincang.", includes: ["SkyCab ticket", "Guidance"], paymentLink: "https://toyyibpay.com/pkg-6" },
+    { id: 7, badge: "Jet Ski", name: "Langkawi Jet Ski Island Hopping Tour", location: "Langkawi", duration: "4 Hours", price: 800, unit: "2 Pax", image: "images/hopping-a.jpeg", desc: "Exciting 4-hour jet ski adventure visiting Langkawi islands.", includes: ["Jet ski", "Guide", "Life jacket"], paymentLink: "https://toyyibpay.com/pkg-7" },
+    { id: 8, badge: "Water Sport", name: "Jet Car Ride", location: "Langkawi", duration: "30 Minutes", price: 600, unit: "4 Pax", image: "images/jetcar.jpg", desc: "Unique 30-minute jet car ride on the waters of Langkawi.", includes: ["Jet car ride", "Safety briefing", "Life jacket"], paymentLink: "https://toyyibpay.com/pkg-8" },
+    { id: 9, badge: "Combo", name: "Combo LLS Jet Ski & Parasailing", location: "Langkawi", duration: "Combo", price: 450, unit: "pax", image: "images/watersport combo.jpeg", desc: "Thrilling combo package featuring Jet Ski and Parasailing.", includes: ["Jet ski session", "Parasailing", "Life jacket"], paymentLink: "https://toyyibpay.com/pkg-9" },
+    { id: 10, badge: "Custom", name: "Full Day Custom Island Trip", location: "Langkawi", duration: "8 Hours", price: 400, unit: "package", image: "images/custom trip.jpeg", desc: "Flexible itinerary tailored to your preferred stops and timing.", includes: ["Vehicle & driver", "Itinerary suggestions"], paymentLink: "https://toyyibpay.com/pkg-10" }
+  ];
+
+  let selected = null;
+  const grid = document.getElementById("llsPackagesGrid");
+  if (grid) {
+    grid.innerHTML = llsPackages.map(pkg => `
+      <article class="lls-card">
+        <div class="lls-img-wrap">
+          <span class="lls-badge">${pkg.badge}</span>
+          <img src="${pkg.image}" alt="${pkg.name}" loading="lazy">
+        </div>
+        <div class="lls-body">
+          <h3 class="lls-title">${pkg.name}</h3>
+          <p class="lls-meta">📍 ${pkg.location} &bull; ⏱ ${pkg.duration}</p>
+          <div class="lls-footer">
+            <div class="lls-price"><small>Starting from</small><strong>RM${pkg.price}</strong></div>
+            <button type="button" class="lls-arrow-btn" onclick="llsOpenModal(${pkg.id})">&rarr;</button>
+          </div>
+        </div>
+      </article>
+    `).join("");
+  }
+
+  window.llsOpenModal = function (id) {
+    selected = llsPackages.find(p => p.id === id);
+    if (!selected) return;
+    document.getElementById("llsDetailImg").src = selected.image;
+    document.getElementById("llsDetailName").textContent = selected.name;
+    document.getElementById("llsDetailDesc").textContent = selected.desc;
+    document.getElementById("llsDetailPrice").textContent = selected.price;
+    document.getElementById("llsDetailUnit").textContent = selected.unit;
+    document.getElementById("llsQtyLabel").textContent = selected.unit;
+    document.getElementById("llsDetailIncludes").innerHTML = selected.includes.map(i => `<li>${i}</li>`).join("");
+    document.getElementById("llsCustQty").value = 1;
+
+    const statusEl = document.getElementById("llsReviewStatus");
+    statusEl.style.display = "none";
+    statusEl.textContent = "";
+    document.getElementById("llsStep2Box").style.borderColor = "#e2e8f0";
+
+    llsUpdateTotals();
+    llsGoStep(1);
+    document.getElementById("llsBookingModal").classList.add("active");
+  };
+
+  window.llsCloseModal = function () {
+    document.getElementById("llsBookingModal").classList.remove("active");
+  };
+
+  window.llsGoStep = function (stepNum) {
+    document.querySelectorAll(".lls-step").forEach(el => el.classList.remove("active"));
+    document.getElementById("llsStep" + stepNum).classList.add("active");
+    document.querySelectorAll(".lls-steps span").forEach(el => el.classList.remove("active"));
+    document.getElementById("llsInd" + stepNum).classList.add("active");
+    const titles = ["Package Details", "Enter Details & Calculate Total", "Payment Options"];
+    document.getElementById("llsModalTitle").textContent = titles[stepNum - 1];
+  };
+
+  window.llsUpdateTotals = function () {
+    if (!selected) return;
+    let qty = parseInt(document.getElementById("llsCustQty").value, 10);
+    if (isNaN(qty) || qty < 1) qty = 1;
+    const total = selected.price * qty;
+    const deposit = total * 0.20;
+
+    document.getElementById("llsUnitPrice").textContent = selected.price.toFixed(2);
+    document.getElementById("llsQtyDisplay").textContent = qty;
+    document.getElementById("llsTotalDisplay").textContent = total.toFixed(2);
+    document.getElementById("llsDepositDisplay").textContent = deposit.toFixed(2);
+
+    document.getElementById("llsSumQty").textContent = qty;
+    document.getElementById("llsSumTotal").textContent = total.toFixed(2);
+    document.getElementById("llsSumDeposit").textContent = deposit.toFixed(2);
+    document.getElementById("llsBtnFull").textContent = total.toFixed(2);
+    document.getElementById("llsBtnDep").textContent = deposit.toFixed(2);
+  };
+
+  window.llsReviewStep2 = function () {
+    llsUpdateTotals();
+    const box = document.getElementById("llsStep2Box");
+    const statusEl = document.getElementById("llsReviewStatus");
+    box.style.borderColor = "#ea580c";
+    statusEl.textContent = `Summary updated: ${document.getElementById("llsQtyDisplay").textContent} ${selected.unit} · Total RM ${document.getElementById("llsTotalDisplay").textContent} · 20% Deposit: RM ${document.getElementById("llsDepositDisplay").textContent}.`;
+    statusEl.style.display = "block";
+  };
+
+  window.llsValidateNext = function () {
+    const name = document.getElementById("llsCustName").value.trim();
+    const phone = document.getElementById("llsCustPhone").value.trim();
+    const date = document.getElementById("llsCustDate").value;
+    if (!name || !phone || !date) {
+      alert("Please fill in Name, Phone Number, and Trip Date.");
+      return;
+    }
+    llsUpdateTotals();
+    document.getElementById("llsSumPkg").textContent = selected.name;
+    document.getElementById("llsSumName").textContent = name;
+    document.getElementById("llsSumDate").textContent = date;
+    llsGoStep(3);
+  };
+
+  window.llsPayFullOnline = function () {
+    if (selected && selected.paymentLink) window.open(selected.paymentLink, "_blank", "noopener");
+  };
+
+  window.llsSendWhatsApp = function () {
+    if (!selected) return;
+    const name = document.getElementById("llsCustName").value.trim();
+    const phone = document.getElementById("llsCustPhone").value.trim();
+    const date = document.getElementById("llsCustDate").value;
+    const qty = parseInt(document.getElementById("llsCustQty").value, 10) || 1;
+    const note = document.getElementById("llsCustNote").value.trim() || "-";
+    const total = (selected.price * qty).toFixed(2);
+    const deposit = (total * 0.20).toFixed(2);
+
+    const msg =
+      `Hello LLS Langkawi Trip Planner, booking request (20% Deposit):\n\n` +
+      `*Package:* ${selected.name}\n*Name:* ${name}\n*Phone:* ${phone}\n*Date:* ${date}\n*Quantity:* ${qty} ${selected.unit}\n*Notes:* ${note}\n\n` +
+      `*Full Total:* RM${total}\n*20% Deposit:* RM${deposit}`;
+
+    window.open(`https://wa.me/601116069541?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+  };
+})();
 </script>
 </body>
 </html>
