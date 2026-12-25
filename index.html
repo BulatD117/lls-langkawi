@@ -1236,23 +1236,36 @@ section#packages > div,
     }
   })();
 </script>
-    <script>
-  window.addEventListener("load", function () {
-    if (typeof Swiper === "undefined") return;
-    new Swiper(".mySwiper", {
-      loop: true,
-      spaceBetween: 16,
-      autoplay: {
-        delay: 3000,
-        disableOnInteraction: false
-      },
-      slidesPerView: 1,
-      breakpoints: {
-        640: { slidesPerView: 2 },
-        1024: { slidesPerView: 3 }
-      }
-    });
-  });
-</script>
+   <style>
+  #gallery-section .mySwiper {
+    overflow: hidden !important;
+    width: 100% !important;
+    position: relative !important;
+  }
+  #gallery-section .swiper-wrapper {
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 16px !important;
+    width: max-content !important;
+    animation: llsGallerySlide 32s linear infinite !important;
+  }
+  #gallery-section .swiper-wrapper:hover {
+    animation-play-state: paused !important;
+  }
+  #gallery-section .swiper-slide {
+    flex: 0 0 360px !important;
+    width: 360px !important;
+  }
+  #gallery-section .swiper-slide img {
+    width: 100% !important;
+    height: 240px !important;
+    object-fit: cover !important;
+    display: block !important;
+  }
+  @keyframes llsGallerySlide {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+</style>
 </body>
 </html>
