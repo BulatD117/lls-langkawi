@@ -935,197 +935,67 @@ function showBooking() {
     <div id="llsPackagesGrid" class="lls-packages-grid"></div>
   </div>
 </section>
-
 <style>
   .lls-packages-section {
     padding: 32px 16px;
     background: #f8fafc;
+    overflow-x: clip;
   }
 
-  .lls-packages-wrap {
-    max-width: 1180px;
-    margin: 0 auto;
+  .lls-packages-wrap,
+  #packages .lls-packages-wrap,
+  #packages .lls-packages-grid {
+    max-width: 1280px !important;
+    width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    box-sizing: border-box !important;
+    transform: none !important;
   }
 
-  .lls-packages-heading {
-    margin: 0 0 20px;
-    font-size: 24px;
-    font-weight: 700;
-    color: #0f172a;
+  #packages .lls-packages-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 20px !important;
   }
 
-  .lls-packages-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 24px;
+  #packages .lls-card {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+  }
+
+  #packages .lls-media img {
+    width: 100% !important;
+    height: 220px !important;
+    object-fit: cover !important;
+    display: block !important;
+  }
+
+  #packages .lls-title {
+    font-size: 19px !important;
+    line-height: 1.3 !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  #packages .lls-price {
+    font-size: 21px !important;
+    white-space: nowrap !important;
   }
 
   @media (max-width: 1024px) {
-    .lls-packages-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+    #packages .lls-packages-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     }
   }
 
   @media (max-width: 640px) {
-    .lls-packages-grid {
-      grid-template-columns: 1fr;
+    #packages .lls-packages-grid {
+      grid-template-columns: minmax(0, 1fr) !important;
     }
   }
-
-  .lls-card {
-    display: flex;
-    flex-direction: column;
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 16px;
-    overflow: hidden;
-    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
-  }
-
-  .lls-media {
-    position: relative;
-    aspect-ratio: 4 / 3;
-    background: #e2e8f0;
-    overflow: hidden;
-  }
-
-  .lls-media img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-
-  .lls-badge {
-    position: absolute;
-    top: 12px;
-    left: 12px;
-    padding: 4px 10px;
-    border-radius: 999px;
-    font-size: 12px;
-    font-weight: 700;
-    color: #ffffff;
-    background: #ea580c;
-  }
-
-  .lls-location-bar {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    padding: 8px 12px;
-    font-size: 12px;
-    color: #ffffff;
-    background: linear-gradient(transparent, rgba(15, 23, 42, 0.85));
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .lls-body {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    padding: 16px;
-    gap: 10px;
-  }
-
-  .lls-title {
-    margin: 0;
-    font-size: 17px;
-    font-weight: 700;
-    color: #0f172a;
-    line-height: 1.3;
-  }
-
-  .lls-meta {
-    display: flex;
-    justify-content: space-between;
-    gap: 8px;
-    font-size: 13px;
-    color: #475569;
-  }
-
-  .lls-rating {
-    font-size: 13px;
-    font-weight: 600;
-    color: #d97706;
-  }
-
-  .lls-footer {
-    margin-top: auto;
-    padding-top: 12px;
-    border-top: 1px solid #f1f5f9;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-  }
-
-  .lls-price-label {
-    display: block;
-    font-size: 11px;
-    color: #64748b;
-  }
-
-  .lls-price {
-    font-size: 18px;
-    font-weight: 800;
-    color: #ea580c;
-  }
-
-  .lls-btn {
-    padding: 10px 14px;
-    border-radius: 10px;
-    background: #16a34a;
-    color: #ffffff;
-    font-size: 13px;
-    font-weight: 700;
-    text-decoration: none;
-    white-space: nowrap;
-  }
-
-  .lls-btn:hover {
-    background: #15803d;
-  }
-   section#packages,
-section#packages > div,
-#packages .lls-packages-wrap,
-#packages .lls-packages-grid {
-  max-width: 1440px !important;
-  width: 96% !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
-  transform: none !important;
-}
-
-#packages .lls-packages-grid {
-  display: grid !important;
-  grid-template-columns: repeat(3, minmax(300px, 1fr)) !important;
-  gap: 28px !important;
-}
-
-#packages .lls-card {
-  width: 100% !important;
-  min-width: 0 !important;
-  font-size: 16px !important;
-}
-
-#packages .lls-media img {
-  width: 100% !important;
-  height: 230px !important;
-  object-fit: cover !important;
-}
-
-#packages .lls-title {
-  font-size: 20px !important;
-  line-height: 1.3 !important;
-}
-
-#packages .lls-price {
-  font-size: 22px !important;
-  white-space: nowrap !important;
-}
 </style>
 <script>
   (function () {
