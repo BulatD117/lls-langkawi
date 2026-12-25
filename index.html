@@ -1088,6 +1088,41 @@ function showBooking() {
   .lls-btn:hover {
     background: #15803d;
   }
+    #packages .lls-packages-wrap {
+  max-width: 1240px !important;
+  width: 100% !important;
+  margin: 0 auto !important;
+}
+
+#packages .lls-packages-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 24px !important;
+  width: 100% !important;
+}
+
+@media (max-width: 1024px) {
+  #packages .lls-packages-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 640px) {
+  #packages .lls-packages-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+#packages .lls-card,
+#packages .lls-body,
+#packages .lls-footer {
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+
+#packages .lls-price {
+  white-space: nowrap !important;
+}
 </style>
 <script>
   (function () {
