@@ -1088,39 +1088,42 @@ function showBooking() {
   .lls-btn:hover {
     background: #15803d;
   }
-    #packages .lls-packages-wrap {
-  max-width: 1240px !important;
-  width: 100% !important;
-  margin: 0 auto !important;
+   section#packages,
+section#packages > div,
+#packages .lls-packages-wrap,
+#packages .lls-packages-grid {
+  max-width: 1440px !important;
+  width: 96% !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  transform: none !important;
 }
 
 #packages .lls-packages-grid {
   display: grid !important;
-  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-  gap: 24px !important;
+  grid-template-columns: repeat(3, minmax(300px, 1fr)) !important;
+  gap: 28px !important;
+}
+
+#packages .lls-card {
   width: 100% !important;
-}
-
-@media (max-width: 1024px) {
-  #packages .lls-packages-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  }
-}
-
-@media (max-width: 640px) {
-  #packages .lls-packages-grid {
-    grid-template-columns: 1fr !important;
-  }
-}
-
-#packages .lls-card,
-#packages .lls-body,
-#packages .lls-footer {
   min-width: 0 !important;
-  max-width: 100% !important;
+  font-size: 16px !important;
+}
+
+#packages .lls-media img {
+  width: 100% !important;
+  height: 230px !important;
+  object-fit: cover !important;
+}
+
+#packages .lls-title {
+  font-size: 20px !important;
+  line-height: 1.3 !important;
 }
 
 #packages .lls-price {
+  font-size: 22px !important;
   white-space: nowrap !important;
 }
 </style>
@@ -1232,6 +1235,24 @@ function showBooking() {
       renderLlsPackages();
     }
   })();
+</script>
+    <script>
+  window.addEventListener("load", function () {
+    if (typeof Swiper === "undefined") return;
+    new Swiper(".mySwiper", {
+      loop: true,
+      spaceBetween: 16,
+      autoplay: {
+        delay: 3000,
+        disableOnInteraction: false
+      },
+      slidesPerView: 1,
+      breakpoints: {
+        640: { slidesPerView: 2 },
+        1024: { slidesPerView: 3 }
+      }
+    });
+  });
 </script>
 </body>
 </html>
