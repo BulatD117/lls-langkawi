@@ -929,444 +929,274 @@ function showBooking() {
         &#10095;
     </button>
 </div>
-
-   <section id="lls-pkg-section">
-  <div class="lls-head">
-    <h2>Pakej Pilihan Langkawi</h2>
-    <p>Tekan anak panah (&rarr;) untuk lihat detail, kira total &amp; pilih kaedah bayaran.</p>
+<section id="packages" class="lls-packages-section">
+  <div class="lls-packages-wrap">
+    <h2 class="lls-packages-heading">Pakej Pilihan Langkawi</h2>
+    <div id="llsPackagesGrid" class="lls-packages-grid"></div>
   </div>
-  <div id="llsPackagesGrid"></div>
 </section>
 
-    </div>
-</section>
-<script>
-    function scrollSlider(offset) {
-        const slider = document.getElementById('image-slider');
-        slider.scrollBy({ left: offset, behavior: 'smooth' });
-    }
-    function toggleModal(namaPakej) {
-    const modal = document.getElementById('booking-modal');
-    const inputPakej = document.getElementById('input-pakej');
-    const title = document.getElementById('modal-title');
-
-    // Jika modal disembunyikan, kita bukanya
-    if (modal.classList.contains('hidden')) {
-        modal.classList.remove('hidden');
-        inputPakej.value = namaPakej; // Set nama pakej dalam borang
-        title.innerText = "Tempah: " + namaPakej;
-    } else {
-        modal.classList.add('hidden');
-    }
-}
-</script>
-
-<!-- Modal Borang Tempahan -->
-<div id="booking-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden z-50 p-4">
-    <div class="bg-white p-6 rounded-xl w-full max-w-md shadow-2xl relative">
-        <!-- Butang Tutup (X) -->
-        <button onclick="toggleModal()" class="absolute top-2 right-4 text-2xl font-bold">&times;</button>
-        
-        <h3 id="modal-title" class="text-xl font-bold mb-4 text-center">Your Reservation</h3>
-        
-        <form action="https://formspree.io/f/xlgyyvoe" method="POST" class="space-y-4">
-            <!-- Pakej (Akan diubah oleh JavaScript) -->
-            <input type="hidden" name="Pakej" id="input-pakej" value="">
-            
-<form id="contactForm" onsubmit="hantarWhatsApp(event)" class="space-y-4">
-    <input type="text" id="nama" name="nama" placeholder="Full Name" required class="w-full p-2 border rounded-lg">
-    <input type="tel" id="telefon" name="telefon" placeholder="Phone Number" required class="w-full p-2 border rounded-lg">
-    <input type="date" id="tarikh" name="tarikh" required class="w-full p-2 border rounded-lg">
-    <input type="number" id="pax" name="pax" placeholder="Number Of Pax" required class="w-full p-2 border rounded-lg">
-    
-    <button type="submit" class="w-full bg-blue-600 text-white py-2 rounded-lg font-bold">Submit booking</button>
-</form>
-    </div>
-</div>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
-
-<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-
-<section id="contact-section" class="hidden py-20 bg-gray-50">
-    <div class="max-w-5xl mx-auto px-6">
-        <!-- Letak kod ini di bahagian atas dalam section contact-section -->
-<div class="text-right">
-    <button onclick="document.getElementById('contact-section').classList.add('hidden')" 
-            class="text-gray-500 hover:text-red-600 font-bold text-2xl px-4">
-        &times;
-    </button>
-</div>
-        <!-- Tajuk -->
-        <h2 class="text-4xl font-extrabold text-center text-gray-900 mb-12">GET IN TOUCH</h2>
-        
-        <div class="grid md:grid-cols-2 gap-12 bg-white p-8 rounded-2xl shadow-lg border border-gray-100">
-           <!-- Bahagian Borang -->
-<form id="whatsappForm" class="space-y-6">
-    <div>
-        <label class="block text-sm font-semibold text-gray-700 mb-1">Your Name</label>
-        <input type="text" id="userName" name="q3_name" class="w-full p-3 border border-gray-300 rounded-lg" required>
-    </div>
-    <div>
-        <label class="block text-sm font-semibold text-gray-700 mb-1">Your Email</label>
-        <input type="email" id="userEmail" name="q4_email" class="w-full p-3 border border-gray-300 rounded-lg" required>
-    </div>
-    <div>
-        <label class="block text-sm font-semibold text-gray-700 mb-1">Message</label>
-        <textarea id="userMessage" name="q5_message" rows="4" class="w-full p-3 border border-gray-300 rounded-lg" required></textarea>
-    </div>
-    <button type="button" onclick="sendToWhatsApp()" class="w-full bg-green-600 text-white p-3 rounded-lg font-bold">SEND MESSAGE</button>
-</form>
-
-            <!-- Bahagian Maklumat Hubungan -->
-            <div class="space-y-8">
-                <h3 class="text-xl font-bold text-gray-900">Contact Information</h3>
-                <div class="space-y-6">
-                    <div class="flex items-start gap-4">
-                        <span class="text-red-500 text-xl">📞</span>
-                        <div>
-                            <p class="font-bold text-gray-900">Call Now</p>
-                            <p class="text-gray-600">+601116069541</p>
-                        </div>
-                    </div>
-                    <div class="flex items-start gap-4">
-                        <span class="text-red-500 text-xl">📧</span>
-                        <div>
-                            <p class="font-bold text-gray-900">Email</p>
-                            <p class="text-gray-600">llslangkawiservices@gmail.com</p>
-                        </div>
-                    </div>
-                    <div class="flex items-start gap-4">
-                        <span class="text-red-500 text-xl">📍</span>
-                        <div>
-                            <p class="font-bold text-gray-900">Address</p>
-                            <p class="text-gray-600">No 52, Kg Darat, Mukim Bohor, 07000, Langkawi, Kedah.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<script>
-  var swiper = new Swiper(".mySwiper", {
-    slidesPerView: 1,
-    spaceBetween: 20,
-    loop: true,
-    autoplay: {
-      delay: 1000,
-      disableOnInteraction: false,
-    },
-    breakpoints: {
-      640: { slidesPerView: 2 },
-      768: { slidesPerView: 3 },
-      1024: { slidesPerView: 4 },
-    },
-  });
-</script>
-<script>
-    const heroSlider = document.getElementById('hero-slider');
-    const images = [
-        './images/Banner.jpeg', 
-        './images/berjaya.jpeg',
-        './images/cable-car.jpeg',
-        './images/temurun-waterfall.jpg',
-        './images/sky-walk.jpeg', 
-    ];
-    
-    let currentIndex = 0;
-
-    function changeBackground() {
-        // Kesan transisi licin
-        heroSlider.style.transition = "background-image 1.5s ease-in-out";
-        
-        currentIndex = (currentIndex + 1) % images.length;
-        
-        // Tukar gambar
-        heroSlider.style.backgroundImage = `linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.5)), url('${images[currentIndex]}')`;
-    }
-
-    // Tukar setiap 5 saat
-    setInterval(changeBackground, 5000);
-</script>
-<script>
-    // Fungsi untuk buka pakej
-    function showBooking() {
-        var section = document.getElementById('booking-section');
-        if (section) {
-            section.classList.remove('hidden');
-            section.scrollIntoView({ behavior: 'smooth' });
-            console.log("Pakej dibuka");
-        } else {
-            console.error("Error: ID booking-section tidak dijumpai");
-        }
-    }
-
-    // Fungsi untuk tutup pakej
-    function tutupBooking() {
-        var section = document.getElementById('booking-section');
-        if (section) {
-            section.classList.add('hidden');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-            console.log("Pakej ditutup");
-        } else {
-            console.error("Error: ID booking-section tidak dijumpai");
-        }
-    }
-
-    // Fungsi untuk slider
-    function scrollSlider(offset) {
-        var slider = document.getElementById('image-slider');
-        if (slider) {
-            slider.scrollBy({ left: offset, behavior: 'smooth' });
-        }
-    }
-</script>
-<script>
-        // Kod JavaScript anda di sini
-        function contohFungsi() {
-            console.log("Fungsi berjalan!");
-        }
-</script>
-<script>
-    // 1. Fungsi untuk TUTUP MENU (Garis 3)
-    function tutupMenu() {
-        var menu = document.getElementById('mobile-menu');
-        if (menu) {
-            menu.classList.add('hidden');
-        }
-    }
-
-    // 2. Fungsi untuk NAVIGASI (Gallery, About, Contact)
-    function navigasi(idTarget) {
-        tutupMenu(); // Tutup menu dulu
-        var target = document.getElementById(idTarget);
-        if (target) {
-            target.scrollIntoView({ behavior: 'smooth' });
-        }
-    }
-
-    // 3. Fungsi untuk BUKA PAKEJ (VIEW BOOKING)
-    function showBooking() {
-        var section = document.getElementById('booking-section');
-        if (section) {
-            section.classList.remove('hidden');
-            section.scrollIntoView({ behavior: 'smooth' });
-        }
-    }
-
-    // 4. Fungsi untuk TUTUP PAKEJ (Tutup / Kembali)
-    function tutupBooking() {
-        var section = document.getElementById('booking-section');
-        if (section) {
-            section.classList.add('hidden');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-    }
-
-    // Fungsi untuk buka Contact Us
-function tunjukContact() {
-    tutupMenu(); // Tutup menu garis 3
-    const section = document.getElementById('contact-section');
-    if (section) {
-        section.classList.remove('hidden'); // Buang 'hidden' supaya borang muncul
-        section.scrollIntoView({ behavior: 'smooth' }); // Gerak ke borang
-    }
-}
-
-function navigasi(idTarget) {
-    tutupMenu(); // Tutup menu garis 3
-    const target = document.getElementById(idTarget);
-    if (target) {
-        target.scrollIntoView({ behavior: 'smooth' });
-    }
-}
-
-function hantarWhatsApp(event) {
-    event.preventDefault(); // Mencegah borang dari refresh halaman
-
-    // Ambil nilai dari setiap input berdasarkan ID
-    const Name = document.getElementById('nama').value;
-    const telefon = document.getElementById('telefon').value;
-    const tarikh = document.getElementById('tarikh').value;
-    const pax = document.getElementById('pax').value;
-    
-    // Nombor WhatsApp anda (Tukar kepada nombor sebenar anda)
-    const myPhoneNumber = "601116069541"; 
-    
-    // Bina format mesej yang kemas
-    const mesej = `*New Booking LLS Langkawi*%0A%0A` +
-                  `Name: ${nama}%0A` +
-                  `Phone Number: ${telefon}%0A` +
-                  `Tarikh: ${tarikh}%0A` +
-                  `number Of Pax: ${pax} orang`;
-    
-    // Buka WhatsApp
-    const url = `https://wa.me/${myPhoneNumber}?text=${mesej}`;
-    window.open(url, '_blank');
-}
-
-function navigasi(idTarget) {
-    tutupMenu(); // Tutup menu garis 3
-
-    if (idTarget === 'home') {
-        // Cara paling selamat untuk kembali ke atas sekali
-        window.scrollTo({
-            top: 0,
-            behavior: 'smooth'
-        });
-    } else {
-        const target = document.getElementById(idTarget);
-        if (target) {
-            // Tolak sedikit ke atas supaya tidak terlindung di bawah navbar hitam
-            const offset = 80; 
-            const elementPosition = target.getBoundingClientRect().top + window.scrollY;
-            window.scrollTo({
-                top: elementPosition - offset,
-                behavior: 'smooth'
-            });
-        }
-    }
-}
-</script> 
-<script>
-(function () {
-  const LLS_WHATSAPP = "601116069541";
-
-  const llsPackages = [
-    { id: 1, badge: "Best Seller", name: "Langkawi Jet Ski Mangrove Tour", location: "Kilim Geoforest Park", duration: "4 Hours", price: 750, unit: "2 Pax", image: "images/jetski mangrove tour.jpeg", desc: "Explore Kilim mangroves on jet skis with a guide.", includes: ["Guide", "Life jacket", "Escort boat"], paymentLink: "https://toyyibpay.com/pkg-1" },
-    { id: 2, badge: "Popular", name: "Island Hopping Dayang Bunting", location: "Teluk Baru Jetty", duration: "4 Hours", price: 750, unit: "boat", image: "images/hopping-a.jpeg", desc: "Island tour around Dayang Bunting Lake & Beras Basah Island.", includes: ["Boat & captain", "Life jacket", "Insurance"], paymentLink: "https://toyyibpay.com/pkg-2" },
-    { id: 3, badge: "Nature", name: "Mangrove Discovery Boat Tour", location: "Kilim Geoforest Park", duration: "3 Hours", price: 750, unit: "boat", image: "images/package-d", desc: "Cruise mangrove rivers, Bat Cave & eagle watching.", includes: ["Private boat", "Guide", "Life jacket"], paymentLink: "https://toyyibpay.com/pkg-3" },
-    { id: 4, badge: "Adventure", name: "Langkawi ATV Adventure", location: "Durian Perangin", duration: "1.5 Hours", price: 350, unit: "2 pax", image: "images/atv-adventure.jpeg", desc: "Off-road ATV ride through Langkawi hills & jungle trails.", includes: ["ATV", "Helmet", "Drinking water"], paymentLink: "https://toyyibpay.com/pkg-4" },
-    { id: 5, badge: "Romantic", name: "Sunset Dinner Cruise", location: "Yarct Club / Telaga Harbour", duration: "4 Hours", price: 230, unit: "pax", image: "images/romantik.jpeg", desc: "Sunset cruise with BBQ dinner onboard.", includes: ["BBQ buffet", "Drinks", "Insurance"], paymentLink: "https://toyyibpay.com/pkg-5" },
-    { id: 6, badge: "Sky View", name: "SkyCab & SkyBridge Combo", location: "Oriental Village", duration: "2 Hours", price: 110, unit: "pax", image: "images/sky bridge.jpeg", desc: "Cable car ride up Gunung Mat Cincang.", includes: ["SkyCab ticket", "Guidance"], paymentLink: "https://toyyibpay.com/pkg-6" },
-    { id: 7, badge: "Jet Ski", name: "Langkawi Jet Ski Island Hopping Tour", location: "Langkawi", duration: "4 Hours", price: 800, unit: "2 Pax", image: "images/hopping-a.jpeg", desc: "Exciting 4-hour jet ski adventure visiting Langkawi islands.", includes: ["Jet ski", "Guide", "Life jacket"], paymentLink: "https://toyyibpay.com/pkg-7" },
-    { id: 8, badge: "Water Sport", name: "Jet Car Ride", location: "Langkawi", duration: "30 Minutes", price: 600, unit: "4 Pax", image: "images/jetcar.jpg", desc: "Unique 30-minute jet car ride on the waters of Langkawi.", includes: ["Jet car ride", "Safety briefing", "Life jacket"], paymentLink: "https://toyyibpay.com/pkg-8" },
-    { id: 9, badge: "Combo", name: "Combo LLS Jet Ski & Parasailing", location: "Langkawi", duration: "Combo", price: 450, unit: "pax", image: "images/watersport combo.jpeg", desc: "Thrilling combo package featuring Jet Ski and Parasailing.", includes: ["Jet ski session", "Parasailing", "Life jacket"], paymentLink: "https://toyyibpay.com/pkg-9" },
-    { id: 10, badge: "Custom", name: "Full Day Custom Island Trip", location: "Langkawi", duration: "8 Hours", price: 400, unit: "package", image: "images/custom trip.jpeg", desc: "Flexible itinerary tailored to your preferred stops and timing.", includes: ["Vehicle & driver", "Itinerary suggestions"], paymentLink: "https://toyyibpay.com/pkg-10" }
-  ];
-
-  let selected = null;
-  const grid = document.getElementById("llsPackagesGrid");
-  if (grid) {
-    grid.innerHTML = llsPackages.map(pkg => `
-      <article class="lls-card">
-        <div class="lls-img-wrap">
-          <span class="lls-badge">${pkg.badge}</span>
-          <img src="${pkg.image}" alt="${pkg.name}" loading="lazy">
-        </div>
-        <div class="lls-body">
-          <h3 class="lls-title">${pkg.name}</h3>
-          <p class="lls-meta">📍 ${pkg.location} &bull; ⏱ ${pkg.duration}</p>
-          <div class="lls-footer">
-            <div class="lls-price"><small>Starting from</small><strong>RM${pkg.price}</strong></div>
-            <button type="button" class="lls-arrow-btn" onclick="llsOpenModal(${pkg.id})">&rarr;</button>
-          </div>
-        </div>
-      </article>
-    `).join("");
+<style>
+  .lls-packages-section {
+    padding: 32px 16px;
+    background: #f8fafc;
   }
 
-  window.llsOpenModal = function (id) {
-    selected = llsPackages.find(p => p.id === id);
-    if (!selected) return;
-    document.getElementById("llsDetailImg").src = selected.image;
-    document.getElementById("llsDetailName").textContent = selected.name;
-    document.getElementById("llsDetailDesc").textContent = selected.desc;
-    document.getElementById("llsDetailPrice").textContent = selected.price;
-    document.getElementById("llsDetailUnit").textContent = selected.unit;
-    document.getElementById("llsQtyLabel").textContent = selected.unit;
-    document.getElementById("llsDetailIncludes").innerHTML = selected.includes.map(i => `<li>${i}</li>`).join("");
-    document.getElementById("llsCustQty").value = 1;
+  .lls-packages-wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+  }
 
-    const statusEl = document.getElementById("llsReviewStatus");
-    statusEl.style.display = "none";
-    statusEl.textContent = "";
-    document.getElementById("llsStep2Box").style.borderColor = "#e2e8f0";
+  .lls-packages-heading {
+    margin: 0 0 20px;
+    font-size: 24px;
+    font-weight: 700;
+    color: #0f172a;
+  }
 
-    llsUpdateTotals();
-    llsGoStep(1);
-    document.getElementById("llsBookingModal").classList.add("active");
-  };
+  .lls-packages-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
 
-  window.llsCloseModal = function () {
-    document.getElementById("llsBookingModal").classList.remove("active");
-  };
-
-  window.llsGoStep = function (stepNum) {
-    document.querySelectorAll(".lls-step").forEach(el => el.classList.remove("active"));
-    document.getElementById("llsStep" + stepNum).classList.add("active");
-    document.querySelectorAll(".lls-steps span").forEach(el => el.classList.remove("active"));
-    document.getElementById("llsInd" + stepNum).classList.add("active");
-    const titles = ["Package Details", "Enter Details & Calculate Total", "Payment Options"];
-    document.getElementById("llsModalTitle").textContent = titles[stepNum - 1];
-  };
-
-  window.llsUpdateTotals = function () {
-    if (!selected) return;
-    let qty = parseInt(document.getElementById("llsCustQty").value, 10);
-    if (isNaN(qty) || qty < 1) qty = 1;
-    const total = selected.price * qty;
-    const deposit = total * 0.20;
-
-    document.getElementById("llsUnitPrice").textContent = selected.price.toFixed(2);
-    document.getElementById("llsQtyDisplay").textContent = qty;
-    document.getElementById("llsTotalDisplay").textContent = total.toFixed(2);
-    document.getElementById("llsDepositDisplay").textContent = deposit.toFixed(2);
-
-    document.getElementById("llsSumQty").textContent = qty;
-    document.getElementById("llsSumTotal").textContent = total.toFixed(2);
-    document.getElementById("llsSumDeposit").textContent = deposit.toFixed(2);
-    document.getElementById("llsBtnFull").textContent = total.toFixed(2);
-    document.getElementById("llsBtnDep").textContent = deposit.toFixed(2);
-  };
-
-  window.llsReviewStep2 = function () {
-    llsUpdateTotals();
-    const box = document.getElementById("llsStep2Box");
-    const statusEl = document.getElementById("llsReviewStatus");
-    box.style.borderColor = "#ea580c";
-    statusEl.textContent = `Summary updated: ${document.getElementById("llsQtyDisplay").textContent} ${selected.unit} · Total RM ${document.getElementById("llsTotalDisplay").textContent} · 20% Deposit: RM ${document.getElementById("llsDepositDisplay").textContent}.`;
-    statusEl.style.display = "block";
-  };
-
-  window.llsValidateNext = function () {
-    const name = document.getElementById("llsCustName").value.trim();
-    const phone = document.getElementById("llsCustPhone").value.trim();
-    const date = document.getElementById("llsCustDate").value;
-    if (!name || !phone || !date) {
-      alert("Please fill in Name, Phone Number, and Trip Date.");
-      return;
+  @media (max-width: 1024px) {
+    .lls-packages-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    llsUpdateTotals();
-    document.getElementById("llsSumPkg").textContent = selected.name;
-    document.getElementById("llsSumName").textContent = name;
-    document.getElementById("llsSumDate").textContent = date;
-    llsGoStep(3);
-  };
+  }
 
-  window.llsPayFullOnline = function () {
-    if (selected && selected.paymentLink) window.open(selected.paymentLink, "_blank", "noopener");
-  };
+  @media (max-width: 640px) {
+    .lls-packages-grid {
+      grid-template-columns: 1fr;
+    }
+  }
 
-  window.llsSendWhatsApp = function () {
-    if (!selected) return;
-    const name = document.getElementById("llsCustName").value.trim();
-    const phone = document.getElementById("llsCustPhone").value.trim();
-    const date = document.getElementById("llsCustDate").value;
-    const qty = parseInt(document.getElementById("llsCustQty").value, 10) || 1;
-    const note = document.getElementById("llsCustNote").value.trim() || "-";
-    const total = (selected.price * qty).toFixed(2);
-    const deposit = (total * 0.20).toFixed(2);
+  .lls-card {
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+  }
 
-    const msg =
-      `Hello LLS Langkawi Trip Planner, booking request (20% Deposit):\n\n` +
-      `*Package:* ${selected.name}\n*Name:* ${name}\n*Phone:* ${phone}\n*Date:* ${date}\n*Quantity:* ${qty} ${selected.unit}\n*Notes:* ${note}\n\n` +
-      `*Full Total:* RM${total}\n*20% Deposit:* RM${deposit}`;
+  .lls-media {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    background: #e2e8f0;
+    overflow: hidden;
+  }
 
-    window.open(`https://wa.me/601116069541?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
-  };
-})();
+  .lls-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .lls-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #ffffff;
+    background: #ea580c;
+  }
+
+  .lls-location-bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 8px 12px;
+    font-size: 12px;
+    color: #ffffff;
+    background: linear-gradient(transparent, rgba(15, 23, 42, 0.85));
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .lls-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 16px;
+    gap: 10px;
+  }
+
+  .lls-title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.3;
+  }
+
+  .lls-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 13px;
+    color: #475569;
+  }
+
+  .lls-rating {
+    font-size: 13px;
+    font-weight: 600;
+    color: #d97706;
+  }
+
+  .lls-footer {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .lls-price-label {
+    display: block;
+    font-size: 11px;
+    color: #64748b;
+  }
+
+  .lls-price {
+    font-size: 18px;
+    font-weight: 800;
+    color: #ea580c;
+  }
+
+  .lls-btn {
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: #16a34a;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .lls-btn:hover {
+    background: #15803d;
+  }
+</style>
+<script>
+  (function () {
+    const LLS_WHATSAPP = "601116069541";
+    const FALLBACK_IMAGE = "images/mangrove.jpeg";
+
+    const llsPackages = [
+      {
+        id: 1,
+        badge: "Best Seller",
+        name: "Langkawi Jet Ski Mangrove Tour",
+        location: "Kilim Geoforest Park, Langkawi",
+        duration: "4 Hours",
+        rating: "4.9",
+        price: "RM 750",
+        image: "images/jetski mangrove tour.jpeg"
+      },
+      {
+        id: 2,
+        badge: "Popular",
+        name: "Island Hopping Dayang Bunting",
+        location: "Teluk Baru Jetty",
+        duration: "4 Hours",
+        rating: "4.8",
+        price: "RM 800",
+        image: "images/hopping-a.jpeg"
+      },
+      {
+        id: 3,
+        badge: "Nature",
+        name: "Mangrove Discovery Boat Tour",
+        location: "Kilim Geoforest Park",
+        duration: "3 Hours",
+        rating: "4.8",
+        price: "RM 750",
+        image: "images/mangrove.tour.jpeg"
+      },
+      {
+        id: 4,
+        badge: "Adventure",
+        name: "Langkawi ATV Adventure",
+        location: "Durian Perangin",
+        duration: "1.5 Hours",
+        rating: "4.9",
+        price: "RM 350",
+        image: "images/atv-adventure.jpeg"
+      }
+    ];
+
+    function escapeHtml(value) {
+      return String(value ?? "").replace(/[&<>"']/g, (ch) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[ch]));
+    }
+
+    function renderLlsPackages() {
+      const grid = document.getElementById("llsPackagesGrid");
+      if (!grid) return;
+
+      grid.innerHTML = llsPackages
+        .map((pkg) => {
+          const msg = encodeURIComponent(
+            `Hi LLS Langkawi, saya berminat dengan pakej: ${pkg.name} (${pkg.price})`
+          );
+          const waUrl = `https://wa.me/${LLS_WHATSAPP}?text=${msg}`;
+          const imgSrc = escapeHtml(pkg.image || FALLBACK_IMAGE);
+
+          return `
+            <article class="lls-card">
+              <div class="lls-media">
+                <img
+                  src="${imgSrc}"
+                  alt="${escapeHtml(pkg.name)}"
+                  loading="lazy"
+                  onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';"
+                />
+                ${pkg.badge ? `<span class="lls-badge">${escapeHtml(pkg.badge)}</span>` : ""}
+                <div class="lls-location-bar">📍 ${escapeHtml(pkg.location || "Langkawi")}</div>
+              </div>
+              <div class="lls-body">
+                <h3 class="lls-title">${escapeHtml(pkg.name)}</h3>
+                <div class="lls-meta">
+                  <span>⏱ ${escapeHtml(pkg.duration || "Flexible")}</span>
+                  <span class="lls-rating">★ ${escapeHtml(pkg.rating || "4.9")}</span>
+                </div>
+                <div class="lls-footer">
+                  <div>
+                    <span class="lls-price-label">Starting from</span>
+                    <span class="lls-price">${escapeHtml(pkg.price || "PM")}</span>
+                  </div>
+                  <a class="lls-btn" href="${waUrl}" target="_blank" rel="noopener">WhatsApp</a>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", renderLlsPackages);
+    } else {
+      renderLlsPackages();
+    }
+  })();
 </script>
 </body>
 </html>
