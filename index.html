@@ -947,7 +947,7 @@ function showBooking() {
     }
   }
 </style>
-    <div id="llsBookingModal" style="display:none;position:fixed;inset:0;z-index:99999;background:rgba(15,23,42,.68);padding:16px;overflow-y:auto;">
+   <div id="llsBookingModal" style="display:none;position:fixed;inset:0;z-index:99999;background:rgba(15,23,42,.68);padding:16px;overflow-y:auto;">
   <div style="max-width:520px;margin:40px auto;background:#fff;border-radius:16px;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.28);font-family:system-ui,sans-serif;color:#0f172a;">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #e2e8f0;padding-bottom:12px;">
       <div>
@@ -1018,7 +1018,12 @@ function showBooking() {
     { id: 2, badge: "Popular", name: "Island Hopping Dayang Bunting", price: 800, image: "images/hopping-a.jpeg" },
     { id: 3, badge: "Nature", name: "Mangrove Discovery Boat Tour", price: 550, image: "images/mangrove.tour.jpeg" },
     { id: 4, badge: "Adventure", name: "Langkawi ATV Adventure", price: 350, image: "images/atv-adventure.jpeg" },
-    { id: 5, badge: "Romantic", name: "Sunset Dinner Cruise", price: 230, image: "images/romantik.jpeg" }
+    { id: 5, badge: "Romantic", name: "Sunset Dinner Cruise", price: 230, image: "images/romantik.jpeg" },
+    { id: 6, badge: "Family", name: "Langkawi Cable Car & SkyBridge", price: 110, image: "images/cable-car.jpeg" },
+    { id: 7, badge: "Private", name: "Private Yacht Sunset Charter", price: 8900, image: "images/romantik.jpeg" },
+    { id: 8, badge: "Explore", name: "Kilim Geoforest Kayak Tour", price: 250, image: "images/kayak tour.jpeg" },
+    { id: 9, badge: "Fun", name: "Parasailing & Banana Boat Combo", price: 350, image: "images/watersport combo.jpeg" },
+    { id: 10, badge: "VIP", name: "Full Day Island & Car Charter", price: 700, image: "images/custom trip.jpeg" }
   ];
 
   const modal = document.getElementById("llsBookingModal");
@@ -1033,7 +1038,7 @@ function showBooking() {
   const payNowEl = document.getElementById("llsPayNowText");
   const submitBtn = document.getElementById("llsWhatsAppSubmit");
 
-  if (!modal) return;
+  if (modal) modal.style.display = "none";
 
   let activePkg = { name: "Pakej Langkawi", price: 0 };
 
@@ -1049,6 +1054,7 @@ function showBooking() {
   }
 
   function recalc() {
+    if (!qtyInput || !subtotalEl || !payNowEl) return;
     const qty = Math.max(1, parseInt(qtyInput.value, 10) || 1);
     const subtotal = activePkg.price * qty;
     const plan = (document.querySelector('input[name="llsPayPlan"]:checked') || {}).value || "deposit";
@@ -1058,98 +1064,98 @@ function showBooking() {
     payNowEl.textContent = "RM " + payNow.toLocaleString("en-MY");
   }
 
-  function openModal(pkgData) {
+  function openPaymentModal(pkgData) {
+    if (!modal) return;
     activePkg = {
       name: pkgData.name || "Pakej Langkawi",
       price: parsePrice(pkgData.price)
     };
-    titleEl.textContent = activePkg.name;
-    metaEl.textContent = activePkg.price > 0
-      ? "Harga asas: RM " + activePkg.price.toLocaleString("en-MY") + " / unit"
-      : "Harga mengikut sebut harga / rundingan";
-
-    qtyInput.value = 1;
+    if (titleEl) titleEl.textContent = activePkg.name;
+    if (metaEl) {
+      metaEl.textContent = activePkg.price > 0
+        ? "Harga asas: RM " + activePkg.price.toLocaleString("en-MY") + " / unit"
+        : "Harga mengikut sebut harga / rundingan";
+    }
+    if (qtyInput) qtyInput.value = 1;
     recalc();
     modal.style.display = "block";
   }
 
-  function renderLlsPackages() {
-    const grid = document.getElementById("llsPackagesGrid")
-  || document.getElementById("packagesGrid")
-  || document.querySelector("#packages .lls-packages-grid, #packages [class*='grid']");
-    if (!grid) return;
+  function getOrCreateGrid() {
+    let grid = document.getElementById("llsPackagesGrid")
+      || document.getElementById("packagesGrid")
+      || document.querySelector("#packages .lls-packages-grid, #packages [class*='grid']");
 
+    if (!grid) {
+      const section = document.getElementById("packages") || document.body;
+      grid = document.createElement("div");
+      grid.id = "llsPackagesGrid";
+      grid.className = "lls-packages-grid";
+      grid.style.cssText = "display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;max-width:1240px;margin:24px auto;padding:0 16px;";
+      section.appendChild(grid);
+    }
+    return grid;
+  }
+
+  function renderLlsPackages() {
+    const grid = getOrCreateGrid();
     grid.innerHTML = llsPackages.map(function (pkg) {
-      const waMsg = encodeURIComponent("Assalamualaikum LLS Langkawi, saya berminat dengan pakej: " + pkg.name);
       return (
         '<article class="lls-card" data-package-id="' + pkg.id + '" style="background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.08);display:flex;flex-direction:column;">' +
-          '<img src="' + escapeHtml(pkg.image) + '" alt="' + escapeHtml(pkg.name) + '" style="width:100%;height:190px;object-fit:cover;">' +
+          '<img src="' + escapeHtml(pkg.image) + '" alt="' + escapeHtml(pkg.name) + '" style="width:100%;height:185px;object-fit:cover;">' +
           '<div style="padding:16px;display:flex;flex-direction:column;gap:8px;flex:1;">' +
-            '<span style="font-size:12px;font-weight:700;color:#0d9488;">' + escapeHtml(pkg.badge || "Pakej") + '</span>' +
-            '<h3 style="margin:0;font-size:17px;">' + escapeHtml(pkg.name) + '</h3>' +
+            '<span style="font-size:12px;font-weight:700;color:#0d9488;">' + escapeHtml(pkg.badge) + '</span>' +
+            '<h3 style="margin:0;font-size:17px;color:#0f172a;">' + escapeHtml(pkg.name) + '</h3>' +
             '<div style="font-weight:700;color:#0f766e;">RM ' + Number(pkg.price).toLocaleString("en-MY") + '</div>' +
-            '<div style="margin-top:auto;display:flex;gap:8px;padding-top:8px;">' +
-              '<button type="button" class="lls-view-btn" data-package-id="' + pkg.id + '" style="flex:1;padding:10px;border:none;border-radius:8px;background:#0f766e;color:#fff;font-weight:600;cursor:pointer;">View Package</button>' +
-              '<a href="https://wa.me/' + WA_NUMBER + '?text=' + waMsg + '" target="_blank" rel="noopener" style="padding:10px 12px;border-radius:8px;background:#16a34a;color:#fff;text-decoration:none;font-weight:600;">WA</a>' +
-            '</div>' +
+            '<button type="button" class="lls-select-pkg-btn" data-package-id="' + pkg.id + '" style="margin-top:auto;padding:11px;border:none;border-radius:10px;background:#0f766e;color:#fff;font-weight:700;cursor:pointer;">Pilih &amp; Bayar</button>' +
           '</div>' +
         '</article>'
       );
     }).join("");
   }
 
+  function scrollToPackagesGrid() {
+    renderLlsPackages();
+    if (modal) modal.style.display = "none";
+    const grid = getOrCreateGrid();
+    grid.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
   window.showBooking = function (pkgIndexOrName) {
     if (typeof pkgIndexOrName === "number" && llsPackages[pkgIndexOrName]) {
-      openModal(llsPackages[pkgIndexOrName]);
+      openPaymentModal(llsPackages[pkgIndexOrName]);
       return;
     }
     if (typeof pkgIndexOrName === "string" && pkgIndexOrName.trim()) {
       const found = llsPackages.find(function (p) {
         return p.name.toLowerCase().includes(pkgIndexOrName.toLowerCase());
       });
-      openModal(found || { name: pkgIndexOrName, price: 0 });
-      return;
+      if (found) {
+        openPaymentModal(found);
+        return;
+      }
     }
-    openModal(activePkg);
+    scrollToPackagesGrid();
   };
 
   document.addEventListener("click", function (e) {
-    const trigger = e.target.closest(".lls-view-btn, [data-package-id], button, a, [role='button']");
-    const inSection = e.target.closest("#packages, #llsPackagesGrid");
-    if (!inSection || !trigger) return;
-
-    if (trigger.tagName === "A" && trigger.href && trigger.href.includes("wa.me")) return;
-
-    const txt = (trigger.textContent || "").toLowerCase();
-    const isCardOrView = trigger.classList.contains("lls-view-btn") ||
-      trigger.hasAttribute("data-package-id") ||
-      txt.includes("view") ||
-      txt.includes("package") ||
-      txt.includes("tempah") ||
-      txt.includes("book");
-
-    if (!isCardOrView) return;
-
-    e.preventDefault();
-    e.stopImmediatePropagation();
-
-    const card = trigger.closest("[data-package-id]");
-    const idAttr = (trigger.dataset.packageId || (card && card.dataset.packageId) || "");
-    const matched = llsPackages.find(function (p) { return String(p.id) === String(idAttr); });
-
-    if (matched) {
-      openModal(matched);
+    const selectBtn = e.target.closest(".lls-select-pkg-btn");
+    if (selectBtn) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      const pkg = llsPackages.find(function (p) { return String(p.id) === String(selectBtn.dataset.packageId); });
+      openPaymentModal(pkg || { name: "Pakej Langkawi", price: 0 });
       return;
     }
 
-    const heading = card && card.querySelector("h1, h2, h3, h4");
-    const rawText = (card && card.innerText) || "";
-    const priceMatch = rawText.match(/RM\s*[\d,]+/i);
-
-    openModal({
-      name: (heading && heading.textContent.trim()) || "Pakej Langkawi",
-      price: priceMatch ? priceMatch[0] : 0
-    });
+    const trigger = e.target.closest("button, a, [role='button']");
+    if (!trigger) return;
+    const txt = (trigger.textContent || "").toLowerCase();
+    if (txt.includes("view package") || trigger.matches("[data-open-packages], .view-package, .btn-view")) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      scrollToPackagesGrid();
+    }
   }, true);
 
   document.addEventListener("error", function (e) {
@@ -1159,39 +1165,35 @@ function showBooking() {
     }
   }, true);
 
-  closeBtn.addEventListener("click", function () {
-    modal.style.display = "none";
-  });
+  if (closeBtn && modal) {
+    closeBtn.addEventListener("click", function () { modal.style.display = "none"; });
+    modal.addEventListener("click", function (e) { if (e.target === modal) modal.style.display = "none"; });
+  }
+  if (qtyInput) qtyInput.addEventListener("input", recalc);
+  document.querySelectorAll('input[name="llsPayPlan"]').forEach(function (r) { r.addEventListener("change", recalc); });
 
-  modal.addEventListener("click", function (e) {
-    if (e.target === modal) modal.style.display = "none";
-  });
+  if (submitBtn) {
+    submitBtn.addEventListener("click", function () {
+      const qty = Math.max(1, parseInt(qtyInput && qtyInput.value, 10) || 1);
+      const subtotal = activePkg.price * qty;
+      const planEl = document.querySelector('input[name="llsPayPlan"]:checked');
+      const planLabel = planEl && planEl.value === "full" ? "Bayaran Penuh (100%)" : "Deposit 20%";
+      const payNow = planEl && planEl.value === "full" ? subtotal : Math.round(subtotal * 0.2);
 
-  qtyInput.addEventListener("input", recalc);
-  document.querySelectorAll('input[name="llsPayPlan"]').forEach(function (r) {
-    r.addEventListener("change", recalc);
-  });
+      const msg = [
+        "Assalamualaikum LLS Langkawi, saya ingin tempah pakej:",
+        "• Pakej: " + activePkg.name,
+        "• Unit: " + qty,
+        "• Tarikh: " + ((dateInput && dateInput.value) || "Belum ditetapkan"),
+        "• Anggaran Jumlah: RM " + subtotal.toLocaleString("en-MY"),
+        "• Pilihan Bayaran: " + planLabel + " (RM " + payNow.toLocaleString("en-MY") + ")",
+        "• Nama: " + ((nameInput && nameInput.value) || "-"),
+        "• Telefon: " + ((phoneInput && phoneInput.value) || "-")
+      ].join("\n");
 
-  submitBtn.addEventListener("click", function () {
-    const qty = Math.max(1, parseInt(qtyInput.value, 10) || 1);
-    const subtotal = activePkg.price * qty;
-    const planEl = document.querySelector('input[name="llsPayPlan"]:checked');
-    const planLabel = planEl && planEl.value === "full" ? "Bayaran Penuh (100%)" : "Deposit 20%";
-    const payNow = planEl && planEl.value === "full" ? subtotal : Math.round(subtotal * 0.2);
-
-    const msg = [
-      "Assalamualaikum LLS Langkawi, saya ingin tempah pakej:",
-      "• Pakej: " + activePkg.name,
-      "• Unit: " + qty,
-      "• Tarikh: " + (dateInput.value || "Belum ditetapkan"),
-      "• Anggaran Jumlah: RM " + subtotal.toLocaleString("en-MY"),
-      "• Pilihan Bayaran: " + planLabel + " (RM " + payNow.toLocaleString("en-MY") + ")",
-      "• Nama: " + (nameInput.value || "-"),
-      "• Telefon: " + (phoneInput.value || "-")
-    ].join("\n");
-
-    window.open("https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
-  });
+      window.open("https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
+    });
+  }
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", renderLlsPackages);
