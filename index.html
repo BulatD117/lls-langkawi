@@ -1074,7 +1074,9 @@ function showBooking() {
   }
 
   function renderLlsPackages() {
-    const grid = document.getElementById("llsPackagesGrid");
+    const grid = document.getElementById("llsPackagesGrid")
+  || document.getElementById("packagesGrid")
+  || document.querySelector("#packages .lls-packages-grid, #packages [class*='grid']");
     if (!grid) return;
 
     grid.innerHTML = llsPackages.map(function (pkg) {
