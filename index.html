@@ -1175,10 +1175,10 @@ function showBooking() {
     waDepositBtn.addEventListener("click", function () {
       const { qty, subtotal, deposit20 } = getTotals();
       const msg = [
-        "Assalamualaikum LLS Langkawi, saya ingin hantar tempahan DEPOSIT 20% melalui WhatsApp:",
+        "Assalamualaikum LLS Langkawi, i would like to submit a 20% DEPOSIT via WhatsApp:",
         "• Package: " + activePkg.name,
         "• Units: " + qty,
-        "• Date: " + ((dateInput && dateInput.value) || "Belum ditetapkan"),
+        "• Date: " + ((dateInput && dateInput.value) || "Not set"),
         "• Total Package: RM " + subtotal.toLocaleString("en-MY"),
         "• Deposit 20%: RM " + deposit20.toLocaleString("en-MY"),
         "• Name: " + ((nameInput && nameInput.value) || "-"),
