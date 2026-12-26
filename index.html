@@ -947,12 +947,12 @@ function showBooking() {
     }
   }
 </style>
-   <div id="llsBookingModal" style="display:none;position:fixed;inset:0;z-index:99999;background:rgba(15,23,42,.68);padding:16px;overflow-y:auto;">
+  <div id="llsBookingModal" style="display:none;position:fixed;inset:0;z-index:99999;background:rgba(15,23,42,.68);padding:16px;overflow-y:auto;">
   <div style="max-width:520px;margin:40px auto;background:#fff;border-radius:16px;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.28);font-family:system-ui,sans-serif;color:#0f172a;">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #e2e8f0;padding-bottom:12px;">
       <div>
-        <div style="font-size:12px;font-weight:700;color:#0d9488;text-transform:uppercase;">Tempahan Pakej</div>
-        <h3 id="llsModalTitle" style="margin:2px 0 0;font-size:20px;">Nama Pakej</h3>
+        <div style="font-size:12px;font-weight:700;color:#0d9488;text-transform:uppercase;">Booking Package</div>
+        <h3 id="llsModalTitle" style="margin:2px 0 0;font-size:20px;">Package Name</h3>
       </div>
       <button type="button" id="llsModalClose" style="border:none;background:#f1f5f9;color:#0f172a;width:36px;height:36px;border-radius:999px;font-size:18px;cursor:pointer;">✕</button>
     </div>
@@ -961,57 +961,53 @@ function showBooking() {
 
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;">
       <label style="font-size:13px;font-weight:600;">
-        Tarikh Lawatan
+        Visit date
         <input type="date" id="llsBookingDate" style="width:100%;margin-top:6px;padding:9px 10px;border:1px solid #cbd5e1;border-radius:10px;box-sizing:border-box;">
       </label>
       <label style="font-size:13px;font-weight:600;">
-        Bilangan Unit / Pakej
+        Unit / Package
         <input type="number" id="llsBookingQty" min="1" value="1" style="width:100%;margin-top:6px;padding:9px 10px;border:1px solid #cbd5e1;border-radius:10px;box-sizing:border-box;">
       </label>
     </div>
 
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;">
       <label style="font-size:13px;font-weight:600;">
-        Nama Penuh
-        <input type="text" id="llsCustomerName" placeholder="Nama anda" style="width:100%;margin-top:6px;padding:9px 10px;border:1px solid #cbd5e1;border-radius:10px;box-sizing:border-box;">
+        Full Name
+        <input type="text" id="llsCustomerName" placeholder="Your Name" style="width:100%;margin-top:6px;padding:9px 10px;border:1px solid #cbd5e1;border-radius:10px;box-sizing:border-box;">
       </label>
       <label style="font-size:13px;font-weight:600;">
-        No. Telefon / WhatsApp
+        No. Phone / WhatsApp
         <input type="tel" id="llsCustomerPhone" placeholder="01X-XXXXXXX" style="width:100%;margin-top:6px;padding:9px 10px;border:1px solid #cbd5e1;border-radius:10px;box-sizing:border-box;">
       </label>
     </div>
 
     <div style="margin-top:14px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:14px;">
-      <div style="font-size:13px;font-weight:700;margin-bottom:8px;">Pilihan Bayaran</div>
-      <label style="display:flex;align-items:center;gap:8px;font-size:14px;margin-bottom:6px;cursor:pointer;">
-        <input type="radio" name="llsPayPlan" value="deposit" checked>
-        <span>Deposit 20% (Kunci Slot)</span>
-      </label>
-      <label style="display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer;">
-        <input type="radio" name="llsPayPlan" value="full">
-        <span>Bayaran Penuh (100%)</span>
-      </label>
-
-      <div style="margin-top:12px;padding-top:10px;border-top:1px dashed #cbd5e1;display:flex;justify-content:space-between;font-size:14px;">
-        <span>Jumlah Pakej:</span>
+      <div style="margin-top:2px;display:flex;justify-content:space-between;font-size:14px;">
+        <span>Package Total (100%):</span>
         <strong id="llsSubtotalText">RM 0</strong>
       </div>
       <div style="margin-top:6px;display:flex;justify-content:space-between;font-size:16px;color:#0f766e;">
-        <span>Perlu Dibayar Sekarang:</span>
+        <span>Estimated Deposit 20% (WhatsApp):</span>
         <strong id="llsPayNowText">RM 0</strong>
       </div>
     </div>
 
-    <button type="button" id="llsWhatsAppSubmit" style="margin-top:16px;width:100%;padding:13px;border:none;border-radius:12px;background:#16a34a;color:#fff;font-size:15px;font-weight:700;cursor:pointer;">
-      Hantar Tempahan ke WhatsApp
-    </button>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px;">
+      <button type="button" id="llsWhatsAppDepositBtn" style="padding:13px;border:none;border-radius:12px;background:#16a34a;color:#fff;font-size:14px;font-weight:700;cursor:pointer;">
+        Deposit 20% via WhatsApp
+      </button>
+      <button type="button" id="llsOnlineFullPayBtn" style="padding:13px;border:none;border-radius:12px;background:#0f172a;color:#fff;font-size:14px;font-weight:700;cursor:pointer;">
+        Full Payment (Online)
+      </button>
+    </div>
   </div>
 </div>
 
 <script id="lls-clean-booking-system">
 (function () {
   const WA_NUMBER = "601116069541";
-  const FALLBACK_IMG = "images/mangrove.jpeg";
+  const BILLPLZ_FULL_PAYMENT_URL = "https://www.billplz.com/"; // Ganti dengan link Billplz / endpoint anda
+  const FALLBACK_IMG = "images/sky-walk.jpeg";
 
   const llsPackages = [
     { id: 1, badge: "Best Seller", name: "Langkawi Jet Ski Mangrove Tour", price: 750, image: "images/jetski mangrove tour.jpeg" },
@@ -1023,7 +1019,7 @@ function showBooking() {
     { id: 7, badge: "Private", name: "Private Yacht Sunset Charter", price: 8900, image: "images/romantik.jpeg" },
     { id: 8, badge: "Explore", name: "Kilim Geoforest Kayak Tour", price: 250, image: "images/kayak tour.jpeg" },
     { id: 9, badge: "Fun", name: "Parasailing & Banana Boat Combo", price: 350, image: "images/watersport combo.jpeg" },
-    { id: 10, badge: "VIP", name: "Full Day Island & Car Charter", price: 700, image: "images/custom trip.jpeg" }
+    { id: 10, badge: "VIP", name: "Full Day Island & Car Charter", price: 650, image: "images/custom trip.jpeg" }
   ];
 
   const modal = document.getElementById("llsBookingModal");
@@ -1036,11 +1032,12 @@ function showBooking() {
   const phoneInput = document.getElementById("llsCustomerPhone");
   const subtotalEl = document.getElementById("llsSubtotalText");
   const payNowEl = document.getElementById("llsPayNowText");
-  const submitBtn = document.getElementById("llsWhatsAppSubmit");
+  const waDepositBtn = document.getElementById("llsWhatsAppDepositBtn");
+  const onlineFullBtn = document.getElementById("llsOnlineFullPayBtn");
 
   if (modal) modal.style.display = "none";
 
-  let activePkg = { name: "Pakej Langkawi", price: 0 };
+  let activePkg = { name: "Package LLS Langkawi", price: 0 };
 
   function escapeHtml(v) {
     return String(v ?? "").replace(/[&<>"']/g, function (c) {
@@ -1053,28 +1050,31 @@ function showBooking() {
     return Number.isFinite(num) ? num : 0;
   }
 
-  function recalc() {
-    if (!qtyInput || !subtotalEl || !payNowEl) return;
-    const qty = Math.max(1, parseInt(qtyInput.value, 10) || 1);
+  function getTotals() {
+    const qty = Math.max(1, parseInt(qtyInput && qtyInput.value, 10) || 1);
     const subtotal = activePkg.price * qty;
-    const plan = (document.querySelector('input[name="llsPayPlan"]:checked') || {}).value || "deposit";
-    const payNow = plan === "full" ? subtotal : Math.round(subtotal * 0.2);
+    const deposit20 = Math.round(subtotal * 0.2);
+    return { qty, subtotal, deposit20 };
+  }
 
+  function recalc() {
+    if (!subtotalEl || !payNowEl) return;
+    const { subtotal, deposit20 } = getTotals();
     subtotalEl.textContent = "RM " + subtotal.toLocaleString("en-MY");
-    payNowEl.textContent = "RM " + payNow.toLocaleString("en-MY");
+    payNowEl.textContent = "RM " + deposit20.toLocaleString("en-MY");
   }
 
   function openPaymentModal(pkgData) {
     if (!modal) return;
     activePkg = {
-      name: pkgData.name || "Pakej Langkawi",
+      name: pkgData.name || "Package LLS Langkawi",
       price: parsePrice(pkgData.price)
     };
     if (titleEl) titleEl.textContent = activePkg.name;
     if (metaEl) {
       metaEl.textContent = activePkg.price > 0
-        ? "Harga asas: RM " + activePkg.price.toLocaleString("en-MY") + " / unit"
-        : "Harga mengikut sebut harga / rundingan";
+        ? "Base Price: RM " + activePkg.price.toLocaleString("en-MY") + " / unit"
+        : "Price upon quotation / negotiation";
     }
     if (qtyInput) qtyInput.value = 1;
     recalc();
@@ -1144,7 +1144,7 @@ function showBooking() {
       e.preventDefault();
       e.stopImmediatePropagation();
       const pkg = llsPackages.find(function (p) { return String(p.id) === String(selectBtn.dataset.packageId); });
-      openPaymentModal(pkg || { name: "Pakej Langkawi", price: 0 });
+      openPaymentModal(pkg || { name: "Package LLS Langkawi", price: 0 });
       return;
     }
 
@@ -1170,28 +1170,43 @@ function showBooking() {
     modal.addEventListener("click", function (e) { if (e.target === modal) modal.style.display = "none"; });
   }
   if (qtyInput) qtyInput.addEventListener("input", recalc);
-  document.querySelectorAll('input[name="llsPayPlan"]').forEach(function (r) { r.addEventListener("change", recalc); });
 
-  if (submitBtn) {
-    submitBtn.addEventListener("click", function () {
-      const qty = Math.max(1, parseInt(qtyInput && qtyInput.value, 10) || 1);
-      const subtotal = activePkg.price * qty;
-      const planEl = document.querySelector('input[name="llsPayPlan"]:checked');
-      const planLabel = planEl && planEl.value === "full" ? "Bayaran Penuh (100%)" : "Deposit 20%";
-      const payNow = planEl && planEl.value === "full" ? subtotal : Math.round(subtotal * 0.2);
-
+  if (waDepositBtn) {
+    waDepositBtn.addEventListener("click", function () {
+      const { qty, subtotal, deposit20 } = getTotals();
       const msg = [
-        "Assalamualaikum LLS Langkawi, saya ingin tempah pakej:",
-        "• Pakej: " + activePkg.name,
-        "• Unit: " + qty,
-        "• Tarikh: " + ((dateInput && dateInput.value) || "Belum ditetapkan"),
-        "• Anggaran Jumlah: RM " + subtotal.toLocaleString("en-MY"),
-        "• Pilihan Bayaran: " + planLabel + " (RM " + payNow.toLocaleString("en-MY") + ")",
-        "• Nama: " + ((nameInput && nameInput.value) || "-"),
-        "• Telefon: " + ((phoneInput && phoneInput.value) || "-")
+        "Assalamualaikum LLS Langkawi, saya ingin hantar tempahan DEPOSIT 20% melalui WhatsApp:",
+        "• Package: " + activePkg.name,
+        "• Units: " + qty,
+        "• Date: " + ((dateInput && dateInput.value) || "Belum ditetapkan"),
+        "• Total Package: RM " + subtotal.toLocaleString("en-MY"),
+        "• Deposit 20%: RM " + deposit20.toLocaleString("en-MY"),
+        "• Name: " + ((nameInput && nameInput.value) || "-"),
+        "• Phone: " + ((phoneInput && phoneInput.value) || "-")
       ].join("\n");
 
       window.open("https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
+    });
+  }
+
+  if (onlineFullBtn) {
+    onlineFullBtn.addEventListener("click", function () {
+      const { qty, subtotal } = getTotals();
+      if (!BILLPLZ_FULL_PAYMENT_URL || BILLPLZ_FULL_PAYMENT_URL === "https://www.billplz.com/") {
+        alert("Sila masukkan pautan Billplz / API bayaran penuh anda dahulu.");
+        return;
+      }
+      const sep = BILLPLZ_FULL_PAYMENT_URL.includes("?") ? "&" : "?";
+      const url = BILLPLZ_FULL_PAYMENT_URL + sep + new URLSearchParams({
+        package: activePkg.name,
+        qty: String(qty),
+        amount: String(subtotal),
+        date: (dateInput && dateInput.value) || "",
+        name: (nameInput && nameInput.value) || "",
+        phone: (phoneInput && phoneInput.value) || ""
+      }).toString();
+
+      window.open(url, "_blank", "noopener");
     });
   }
 
