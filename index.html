@@ -890,16 +890,15 @@
     });
 }
 function showBooking() {
-    const section = document.getElementById('booking-section');
-    
-    // Jika ada kelas 'hidden', kita buang (munculkan)
-    // Jika tiada kelas 'hidden', kita tambah (sembunyikan)
-    if (section.classList.contains('hidden')) {
-        section.classList.remove('hidden');
-        section.scrollIntoView({ behavior: 'smooth' });
-    } else {
-        section.classList.add('hidden');
-    }
+  const bookingSection = document.getElementById("booking-section");
+  if (bookingSection && bookingSection.classList) {
+    bookingSection.classList.remove("hidden");
+    return;
+  }
+  const modal = document.getElementById("llsBookingModal");
+  if (modal) {
+    modal.style.display = "block";
+  }
 }
 </script>
 <style id="lls-packages-10-grid">
