@@ -1010,16 +1010,16 @@ function showBooking() {
   const FALLBACK_IMG = "images/sky-walk.jpeg";
 
   const llsPackages = [
-    { id: 1, badge: "Best Seller", name: "Langkawi Jet Ski Mangrove Tour", price: 750, image: "images/jetski tour.jpeg" },
-    { id: 2, badge: "Popular", name: "Island Hopping Dayang Bunting", price: 800, image: "images/hopping-a.jpeg" },
-    { id: 3, badge: "Nature", name: "Mangrove Discovery Boat Tour", price: 550, image: "images/mangrovetour.jpeg" },
-    { id: 4, badge: "Adventure", name: "Langkawi ATV Adventure", price: 350, image: "images/atv-adventure.jpeg" },
-    { id: 5, badge: "Romantic", name: "Sunset Dinner Cruise", price: 230, image: "images/romantik.jpeg" },
-    { id: 6, badge: "Family", name: "Langkawi Cable Car & SkyBridge", price: 110, image: "images/skybridge.jpeg" },
-    { id: 7, badge: "Private", name: "Private Yacht Sunset Charter", price: 8900, image: "images/romantik.jpeg" },
-    { id: 8, badge: "Explore", name: "Kilim Geoforest Kayak Tour", price: 250, image: "images/kayak tour.jpeg" },
-    { id: 9, badge: "Fun", name: "Parasailing & Banana Boat Combo", price: 350, image: "images/watersport.jpeg" },
-    { id: 10, badge: "VIP", name: "Full Day Island & Car Charter", price: 650, image: "images/customtrip.jpeg" }
+    { id: 1, badge: "Best Seller", name: "Langkawi Jet Ski Mangrove Tour", duration: "4 Hours", price: 750, image: "images/jetski tour.jpeg" },
+    { id: 2, badge: "Popular", name: "Island hopping jetski tour", duration: "4 Hours", price: 800, image: "images/hopping-a.jpeg" },
+    { id: 3, badge: "Nature", name: "Mangrove Discovery Boat Tour", duration: "2 Hours", price: 550, image: "images/mangrovetour.jpeg" },
+    { id: 4, badge: "Adventure", name: "Langkawi ATV Adventure", duration: "1.5 Hours", price: 350, image: "images/atv-adventure.jpeg" },
+    { id: 5, badge: "Romantic", name: "Sunset Dinner Cruise", duration: "4 Hours", price: 230, image: "images/romantik.jpeg" },
+    { id: 6, badge: "Family", name: "Langkawi Cable Car & SkyBridge", duration: unlimited time", price: 110, image: "images/skybridge.jpeg" },
+    { id: 7, badge: "Private", name: "Private Yacht Sunset Charter", duration: "4 Hours", price: 8900, image: "images/romantik.jpeg" },
+    { id: 8, badge: "Explore", name: "Kilim Geoforest Kayak Tour", duration: "4 Hours", price: 250, image: "images/kayak tour.jpeg" },
+    { id: 9, badge: "Fun", name: "Parasailing & Banana Boat Combo", duration: "1 Hours", price: 350, image: "images/watersport.jpeg" },
+    { id: 10, badge: "VIP", name: "Full Day Island & Car Charter", duration: "10 Hours", price: 650, image: "images/customtrip.jpeg" }
   ];
 
   const modal = document.getElementById("llsBookingModal");
@@ -1106,6 +1106,7 @@ function showBooking() {
           '<div style="padding:16px;display:flex;flex-direction:column;gap:8px;flex:1;">' +
             '<span style="font-size:12px;font-weight:700;color:#0d9488;">' + escapeHtml(pkg.badge) + '</span>' +
             '<h3 style="margin:0;font-size:17px;color:#0f172a;">' + escapeHtml(pkg.name) + '</h3>' +
+            '<div style="font-size:12px;color:#64748b;">duration: ' + escapeHtml(pkg.duration || "Flexible") + '</div' +
             '<div style="font-weight:700;color:#0f766e;">RM ' + Number(pkg.price).toLocaleString("en-MY") + '</div>' +
             '<button type="button" class="lls-select-pkg-btn" data-package-id="' + pkg.id + '" style="margin-top:auto;padding:11px;border:none;border-radius:10px;background:#0f766e;color:#fff;font-weight:700;cursor:pointer;">Pilih &amp; Bayar</button>' +
           '</div>' +
